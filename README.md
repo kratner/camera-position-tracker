@@ -6,8 +6,11 @@ A React/TypeScript application for tracking and replaying precise camera positio
 
 - 📍 Drop pins to save camera positions with GPS coordinates and device orientation
 - 📱 Real-time device orientation tracking (heading, pitch, roll)
-- 🎯 AR-style guide mode to help reposition camera to saved locations
+- 🎯 AR-style guide mode with animated directional arrows to help reposition camera to saved locations
 - 💾 Local storage for persistent saved locations
+- 🖼️ Fullscreen mode for distraction-free camera view
+- ✨ Smooth animations and transitions throughout the app
+- 🎨 Visual cues with pulsing arrows showing exact direction to adjust camera
 
 ## Setup Instructions
 
@@ -116,9 +119,10 @@ npm run build
 ## Usage
 
 1. **Camera View:** Shows live camera feed with current orientation data
-2. **Drop Pin:** Saves current GPS location and device orientation
-3. **List View:** See all saved locations with details
-4. **Guide Mode:** Use visual cues to reposition camera to match a saved location
+2. **Fullscreen Toggle:** Click the fullscreen button to enter/exit fullscreen mode for distraction-free viewing
+3. **Drop Pin:** Saves current GPS location and device orientation
+4. **List View:** See all saved locations with details
+5. **Guide Mode:** Use visual cues to reposition camera to match a saved location
 
 ## Browser Compatibility
 

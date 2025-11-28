@@ -1,3 +1,4 @@
+/* src/index.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -15,9 +16,146 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #000;
 }
 
 #root {
   width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.5s ease;
+}
+
+.backdrop-blur-sm {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.camera-windowed {
+  height: 100dvh;
+}
+
+.camera-windowed:fullscreen,
+.camera-windowed:-webkit-full-screen,
+.camera-windowed:-moz-full-screen,
+.camera-windowed:-ms-fullscreen {
   height: 100vh;
+}
+
+/* Button transitions and effects */
+button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Keyframe animations */
+@keyframes arrow-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes crosshair-pulse {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 0px rgba(34, 197, 94, 0.7));
+  }
+  50% {
+    opacity: 0.8;
+    filter: drop-shadow(0 0 20px rgba(34, 197, 94, 1));
+  }
+}
+
+@keyframes scale-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Animation classes */
+.arrow-pulse {
+  animation: arrow-pulse 1.5s ease-in-out infinite;
+}
+
+.crosshair-pulse {
+  animation: crosshair-pulse 1s ease-in-out infinite;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+/* List item staggered animations */
+.space-y-3 > * {
+  animation: fade-in 0.5s ease-out backwards;
+}
+
+.space-y-3 > *:nth-child(1) { animation-delay: 0.1s; }
+.space-y-3 > *:nth-child(2) { animation-delay: 0.2s; }
+.space-y-3 > *:nth-child(3) { animation-delay: 0.3s; }
+.space-y-3 > *:nth-child(4) { animation-delay: 0.4s; }
+.space-y-3 > *:nth-child(5) { animation-delay: 0.5s; }
+
+/* Enhanced shadow for buttons on hover */
+.shadow-2xl:hover:not(:disabled) {
+  box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.5);
 }
